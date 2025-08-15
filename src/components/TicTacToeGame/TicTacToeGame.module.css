@@ -1,6 +1,15 @@
 /*Загальний  Контейнер гри */
-.gameWrapper {
+/* .gameWrapper {
+  width: 100%;
+  height: 100%;
   transition: transform 1s ease, opacity 1s ease;
+} */
+.gameWrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Клас анімації зсуву вниз */
@@ -14,15 +23,74 @@
 
 .containerGame {
   position: relative;
-  padding: 0px;
-  margin: 0px;
-  width: 840px;
-  height: 380px;
+  width: 100%;
+  height: auto;
+  max-width: 840px;
+  aspect-ratio: 840 / 380; /* зберігає пропорції */
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
 }
+
+/* Горизонтальна мобілка — зменшення гри */
+@media screen and (orientation: landscape) and (max-width: 1024px) {
+  .containerGame {
+    /* width: 100%;
+    height: 100%; */
+    transform: scale(0.8);
+  }
+
+  .gridWrapper {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 0 auto;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gridWrap {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 0 auto;
+    margin-left: -50px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+    column-gap: 30px;
+    row-gap: 30px;
+    z-index: 3;
+  }
+
+  .gridOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 350px;
+    height: 350px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 1;
+  }
+}
+
+/* Маленькі телефони — ще сильніше зменшення */
+@media screen and (orientation: landscape) and (max-width: 768px) {
+  .containerGame {
+    transform: scale(0.65);
+  }
+}
+
 .wrapper {
   display: flex;
   flex-direction: row;

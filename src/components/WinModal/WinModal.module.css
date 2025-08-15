@@ -2,20 +2,84 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 840px;
-  height: 370px;
+  width: 100%;
+  height: auto;
+  max-width: 840px;
+  aspect-ratio: 840 / 380;
   display: flex;
-  justify-content: center;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
   background: url("/src/assets/emages/MaskMountains.png") center/cover no-repeat;
-  margin-left: -20px;
-  z-index: 9999; /* гарантовано поверх всіх інших */
+  z-index: 9000; /* гарантовано поверх всіх інших */
+}
+/* Горизонтальна мобілка — зменшення гри */
+@media screen and (orientation: landscape) and (max-width: 1024px) {
+  .container {
+    transform: scale(0.8);
+  }
+  .container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-left: -30px;
+    width: 1000px;
+    height: 460px;
+    /* width: 100vw; 
+    height: 100vh;  */
+    z-index: 9999; /* поверх усього */
+    /* width: 100%;
+    height: 100%;
+    max-width: none; 
+    aspect-ratio: auto;  */
+    background: url("/src/assets/emages/MaskMountains.png") no-repeat center
+      center;
+    background-size: cover; /* розтягує з пропорціями */
+    display: flex;
+    justify-content: center; /* центрує горизонтально */
+    align-items: center; /* центрує вертикально */
+  }
+}
+
+/* Маленькі телефони — ще сильніше зменшення */
+@media screen and (orientation: landscape) and (max-width: 768px) {
+  .container {
+    margin-left: -20px;
+    transform: scale(0.65);
+  }
 }
 
 .win-modal__content {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+/* Горизонтальна мобілка */
+@media screen and (orientation: landscape) and (max-width: 1024px) {
+  .win-modal__content {
+    transform: scale(0.8);
+  }
+  .win-modal__content {
+    /* width: 100%; 
+    height: 100%;  */
+    width: 1000px;
+    height: 460px;
+    max-width: none; /* ❌ прибираємо обмеження 840px */
+    aspect-ratio: auto; /* ❌ прибираємо фіксоване співвідношення сторін */
+    background: url("/path/to/bg.png") no-repeat center center;
+    background-size: cover; /* розтягує з пропорціями */
+    display: flex;
+    justify-content: center; /* центрує горизонтально */
+    align-items: center; /* центрує вертикально */
+    z-index: 9999; /* гарантовано поверх всіх інших */
+  }
+}
+
+/* Маленькі телефони */
+@media screen and (orientation: landscape) and (max-width: 768px) {
+  .win-modal__content {
+    transform: scale(0.65);
+  }
 }
 
 .sectionBlok {
@@ -53,12 +117,10 @@
   align-items: center; /* вирівнюємо вертикально по центру */
   justify-content: center; /* вирівнюємо горизонтально по центру */
   gap: 8px; /* відстань між текстом і стрілкою */
-
   margin-top: -70px;
   width: 200px;
   height: 60px;
   border-radius: 28px;
-
   font-family: Fredoka;
   font-weight: 600;
   font-size: 16px;

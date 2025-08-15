@@ -24,6 +24,19 @@
   pointer-events: none;
   z-index: 0;
 }
+/* Горизонтальна мобілка — зменшення гри */
+@media screen and (orientation: landscape) and (max-width: 1024px) {
+  .container {
+    transform: scale(0.8);
+  }
+}
+
+/* Маленькі телефони — ще сильніше зменшення */
+@media screen and (orientation: landscape) and (max-width: 768px) {
+  .container {
+    transform: scale(0.65);
+  }
+}
 .gameWrapper {
   transition: transform 0.8s ease-in;
   will-change: transform;

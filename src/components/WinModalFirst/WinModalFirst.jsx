@@ -33,19 +33,21 @@ export const WinModalFirst = () => {
   });
 
   return (
-    <section className={css.loadingWrapper}>
-      {confettis.map(({ left, duration, delay, color, shape }, i) => (
-        <span
-          key={i}
-          className={`${css.confetti} ${css[shape]}`}
-          style={{
-            "--confetti-left": left,
-            "--confetti-duration": `${duration}s`,
-            "--confetti-delay": `${delay}s`,
-            "--confetti-color": color,
-          }}
-        />
-      ))}
+    <section className={css.finalPage}>
+      <section className={css.loadingWrapper}>
+        {confettis.map(({ left, duration, delay, color, shape }, i) => (
+          <span
+            key={i}
+            className={`${css.confetti} ${css[shape]}`}
+            style={{
+              "--confetti-left": left,
+              "--confetti-duration": `${duration}s`,
+              "--confetti-delay": `${delay}s`,
+              "--confetti-color": color,
+            }}
+          />
+        ))}
+      </section>
     </section>
   );
 };

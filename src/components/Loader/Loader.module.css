@@ -9,6 +9,19 @@
   justify-content: center;
   align-items: center;
 }
+/* Горизонтальна мобілка — зменшення гри */
+@media screen and (orientation: landscape) and (max-width: 1024px) {
+  .loaderContainer {
+    transform: scale(0.8);
+  }
+}
+
+/* Маленькі телефони — ще сильніше зменшення */
+@media screen and (orientation: landscape) and (max-width: 768px) {
+  .loaderContainer {
+    transform: scale(0.65);
+  }
+}
 
 .loader {
   display: flex;

@@ -14,8 +14,8 @@ import HeroEffect from "../HeroEffect/HeroEffect";
 import StarkHeroEffect from "../StarkHeroEffect/StarkHeroEffect";
 import endDrowSound from "/src/assets/audio/endDrowGame.mp3.wav";
 import { WinModalFirst } from "../WinModalFirst/WinModalFirst";
-import arowIcon from "/src/assets/emages/arowLinkForward.png";
-import restartSound from "/src/assets/audio/mixKids.mp3.wav";
+// import arowIcon from "/src/assets/emages/arowLinkForward.png";
+// import restartSound from "/src/assets/audio/mixKids.mp3.wav";
 
 const iconComponents = {
   rose: {
@@ -57,16 +57,16 @@ const TicTacToeGame = ({ settings, onEvent }) => {
   const winAudioRef = useRef(null);
   const [showSmile, setShowSmile] = useState(false);
   const [isVisible, setIsWinning] = useState(false);
-  const [showButton, setShowButton] = useState(false);
+  // const [showButton, setShowButton] = useState(false);
   const [slideDown, setSlideDown] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowButton(true); //  показуємо через 3 секунди
-    }, 3000);
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     setShowButton(true);
+  //   }, 3000);
 
-    return () => clearTimeout(timer);
-  }, []);
+  //   return () => clearTimeout(timer);
+  // }, []);
   // Музичні ефекти на useEffect() та useRef();
   useEffect(() => {
     moveSoundX.current = new Audio("/src/assets/audio/sunTuIX.mp3.wav");
@@ -275,13 +275,13 @@ const TicTacToeGame = ({ settings, onEvent }) => {
     return <img src={icon} alt={symbol} style={{ width: 70, height: 70 }} />;
   };
   //  перехід на головну сторінку HomePage при кліку на кнопку справа з голубою стрілкою з затримкою 1 секунда
-  const handleGameTurnBack = () => {
-    const audio = new Audio(restartSound);
-    audio.play().catch(e => console.warn("Autoplay blocked:", e));
-    setTimeout(() => {
-      navigate("/");
-    }, 1000);
-  };
+  // const handleGameTurnBack = () => {
+  //   const audio = new Audio(restartSound);
+  //   audio.play().catch(e => console.warn("Autoplay blocked:", e));
+  //   setTimeout(() => {
+  //     navigate("/");
+  //   }, 1000);
+  // };
 
   return (
     <section className={`${css.gameWrapper} ${slideDown ? css.slideDown : ""}`}>
@@ -381,8 +381,9 @@ const TicTacToeGame = ({ settings, onEvent }) => {
             </aside>
           </div>
         </section>
-        <div className={css.buttonSection}>
-          <button
+
+        {/* <div className={css.buttonSection}>
+           <button
             onClick={handleGameTurnBack}
             className={`${css.button} ${showButton ? css.visible : ""}`}
             aria-hidden={!showButton}
@@ -390,8 +391,8 @@ const TicTacToeGame = ({ settings, onEvent }) => {
             type="button"
           >
             <img src={arowIcon} alt="" className={css.arrow} />
-          </button>
-        </div>
+          </button> 
+        </div> */}
       </main>
     </section>
   );
