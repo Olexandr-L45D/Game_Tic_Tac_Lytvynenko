@@ -8,10 +8,10 @@ export const WinModal = ({ onRestart }) => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setShowButton(true); //  показуємо через 3 секунди
+      setShowButton(true); //  показуємо через 2 секунди
     }, 3000);
 
-    return () => clearTimeout(timer);
+    return () => clearTimeout(timer); // очищення таймера
   }, []);
 
   //  основна логіка

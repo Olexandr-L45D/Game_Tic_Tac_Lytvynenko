@@ -16,14 +16,18 @@ const GameSettingPage = () => {
 
   const handleStart = data => {
     setShowModal(false);
-    setShowGlobalLoader(true);
-    setShowLoading(true);
+    setShowGlobalLoader(true); // глобальний Loader
+    setShowLoading(true); // Показати перший лоадер
 
     setTimeout(() => {
       setShowGlobalLoader(false);
-      setShowLoading(false);
+      setShowLoading(false); // Сховати перший лоадер
+
+      // Показати GameStatusLoading після короткої паузи (щоб не мерехтіло)
       setTimeout(() => {
         setShowStatusLoading(true);
+
+        // Дати гравцеві побачити статус і потім старт гри
         setTimeout(() => {
           setShowStatusLoading(true);
           setSettings(data);
@@ -44,7 +48,7 @@ const GameSettingPage = () => {
           onStart={handleStart}
         />
       )}
-      {/* Глобальний Loader */}
+
       {showGlobalLoader && <Loader />}
 
       {startGame && settings && (

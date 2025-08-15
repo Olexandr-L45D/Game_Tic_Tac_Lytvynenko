@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import css from "./HeroIntro.module.css";
-import starSound from "/src/assets/audio/successMixkit.mp3.wav";
+import starSound from "/src/assets/audio/successMixkit.mp3.wav"; // озвучка привітання
 
 export default function HeroIntro({
   hero,

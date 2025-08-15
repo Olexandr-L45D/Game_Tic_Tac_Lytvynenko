@@ -5,6 +5,7 @@ export const WinModalFirst = () => {
   const audio = new Audio(finSound);
   audio.play().catch(e => console.warn("Autoplay blocked:", e));
 
+  // Генеруємо масив з рандомними стилями для кожного конфеті
   const confettiCount = 70;
   const confettis = Array.from({ length: confettiCount }, () => {
     const left = Math.floor(Math.random() * 100);
@@ -26,6 +27,8 @@ export const WinModalFirst = () => {
       "#800080", // фіолетовий
     ];
     const color = colors[Math.floor(Math.random() * colors.length)];
+
+    // Тип фігури: circle, square, rectangle додав трикутник та зірки
     const shapes = ["circle", "square", "rectangle", "triangle", "star"];
     const shape = shapes[Math.floor(Math.random() * shapes.length)];
 
@@ -33,21 +36,19 @@ export const WinModalFirst = () => {
   });
 
   return (
-    <section className={css.finalPage}>
-      <section className={css.loadingWrapper}>
-        {confettis.map(({ left, duration, delay, color, shape }, i) => (
-          <span
-            key={i}
-            className={`${css.confetti} ${css[shape]}`}
-            style={{
-              "--confetti-left": left,
-              "--confetti-duration": `${duration}s`,
-              "--confetti-delay": `${delay}s`,
-              "--confetti-color": color,
-            }}
-          />
-        ))}
-      </section>
+    <section className={css.loadingWrapper}>
+      {confettis.map(({ left, duration, delay, color, shape }, i) => (
+        <span
+          key={i}
+          className={`${css.confetti} ${css[shape]}`}
+          style={{
+            "--confetti-left": left,
+            "--confetti-duration": `${duration}s`,
+            "--confetti-delay": `${delay}s`,
+            "--confetti-color": color,
+          }}
+        />
+      ))}
     </section>
   );
 };

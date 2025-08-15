@@ -9,8 +9,7 @@
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  /* padding: 16px; */
-  padding: 0px;
+  padding: 16px;
   box-sizing: border-box;
 }
 .modalOverlay::after {
@@ -22,19 +21,6 @@
   opacity: 1;
   pointer-events: none;
   z-index: 0;
-}
-/* Горизонтальна мобілка — зменшення гри */
-@media screen and (orientation: landscape) and (max-width: 1024px) {
-  .modalOverlay {
-    transform: scale(0.8);
-  }
-}
-
-/* Маленькі телефони — ще сильніше зменшення */
-@media screen and (orientation: landscape) and (max-width: 768px) {
-  .modalOverlay {
-    transform: scale(0.65);
-  }
 }
 .title {
   display: block;

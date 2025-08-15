@@ -15,7 +15,7 @@ export default function HomePage() {
     audio.play().catch(e => console.warn("Autoplay blocked:", e));
     setLoading(true);
     setTimeout(() => {
-      toast.success("Customize the game for yourself");
+      toast.success("Сustomize the game for yourself");
       navigate("/gamesetting");
     }, 2000); // плавний перехід після 2с
   };
@@ -24,7 +24,7 @@ export default function HomePage() {
     <section className={css.container}>
       <ToastContainer
         position="top-right"
-        autoClose={5000} // 3 seconds
+        autoClose={5000} // 5 seconds
         hideProgressBar={false}
         newestOnTop={true}
         closeOnClick

@@ -1,15 +1,6 @@
 /*Загальний  Контейнер гри */
-/* .gameWrapper {
-  width: 100%;
-  height: 100%;
-  transition: transform 1s ease, opacity 1s ease;
-} */
 .gameWrapper {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  transition: transform 1s ease, opacity 1s ease;
 }
 
 /* Клас анімації зсуву вниз */
@@ -18,86 +9,24 @@
   opacity: 0; /* плавне зникнення */
 }
 
-/*  Щоб змінити швидкість — редагуй 1s у transition вище */
-/*  Щоб змінити відстань — редагуй 100vh на потрібне значення */
-
 .containerGame {
   position: relative;
-  width: 100%;
-  height: auto;
-  max-width: 840px;
-  aspect-ratio: 840 / 380; /* зберігає пропорції */
+  padding: 0px;
+  margin: 0px;
+  width: 840px;
+  height: 380px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
 }
-
-/* Горизонтальна мобілка — зменшення гри */
-@media screen and (orientation: landscape) and (max-width: 1024px) {
-  .containerGame {
-    /* width: 100%;
-    height: 100%; */
-    transform: scale(0.8);
-  }
-
-  .gridWrapper {
-    position: relative;
-    width: 350px;
-    height: 350px;
-    margin: 0 auto;
-    margin-top: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .gridWrap {
-    position: relative;
-    width: 350px;
-    height: 350px;
-    margin: 0 auto;
-    margin-left: -50px;
-    margin-top: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 60px);
-    grid-template-rows: repeat(3, 60px);
-    column-gap: 30px;
-    row-gap: 30px;
-    z-index: 3;
-  }
-
-  .gridOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 350px;
-    height: 350px;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 1;
-  }
-}
-
-/* Маленькі телефони — ще сильніше зменшення */
-@media screen and (orientation: landscape) and (max-width: 768px) {
-  .containerGame {
-    transform: scale(0.65);
-  }
-}
-
 .wrapper {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 0;
-  position: relative;
+  position: relative; /* Щоб працювали зсуви/зайди */
   margin-top: 84px;
   margin-bottom: 25px;
   margin-left: -40px;
@@ -156,6 +85,7 @@
     no-repeat;
 }
 
+/* Додаємо яскраво-синю лінію через ::after */
 .playerLeftBlokLeft::after {
   content: "";
   position: absolute;
@@ -218,9 +148,15 @@
   background-size: contain !important;
   z-index: 5;
 }
+/* .cell.winner {
+  background: url("/src/assets/emages/StarksHeroYour.png") center/cover
+    no-repeat;
+  transition: opacity 0.3s ease; 
+} */
 
 .cell.hidden {
   opacity: 0; /* прозорий */
+  /* pointer-events: none;  */
 }
 
 .cell.visible {
@@ -235,11 +171,15 @@
   box-shadow: none;
 }
 
+/* Іконки всередині клітинок  збільшити */
 .cell svg {
   width: 60px;
   height: 60px;
 }
 
+/* замінюю на нові стилі клітин та зображень з фонами  */
+
+/* ---- основа для клітинки (треба щоб псевдо працював) ---- */
 .cell {
   position: relative; /* необхідно для ::before */
   overflow: visible;
@@ -279,7 +219,7 @@
   background-image: url("/src/assets/emages/StarksHeroYour.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: contain;
+  background-size: contain; /* або 'cover' залежно від бажаного масштабу */
   opacity: 0; /* спочатку схований */
   transform: scale(0.98);
   transition: opacity 280ms ease, transform 280ms ease;
@@ -288,6 +228,20 @@
 }
 
 /* inset: 0; = top:0; right:0; bottom:0; left:0; */
+/* коли потрібно показати підсвітку — керуємо псевдо-елементом */
+/* 
+.cell.winner.visible::before {
+  opacity: 1;
+  transform: scale(1);
+} */
+
+/* якщо потрібно явно сховати — переконайся, що ховаємо тільки ::before */
+/* (не ставити opacity:0 на сам .cell) */
+
+/* .cell.winner.hidden::before {
+  opacity: 0;
+  transform: scale(0.98);
+} */
 
 /* Приховуємо тільки фон-підсвітку, але не саму іконку */
 .cell.winner.hidden::before {
@@ -419,6 +373,7 @@
   opacity: 1;
 }
 
+/* окремо для вертикальних ліній */
 .gridOverlay::before {
   content: "";
   position: absolute;
@@ -460,7 +415,7 @@
 }
 .buttonSection {
   position: absolute;
-  right: 55px;
+  right: 85px;
   bottom: 150px;
   width: 50px;
   height: 50px;
@@ -481,7 +436,6 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  /* Анімація появи */
   opacity: 0;
   pointer-events: none;
   transform: translateY(6px) scale(0.98);

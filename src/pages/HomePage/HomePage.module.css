@@ -1,3 +1,4 @@
+/* style */
 .container {
   position: fixed;
   top: 0;
@@ -13,19 +14,6 @@
   padding: 10px;
   box-sizing: border-box;
 }
-/* Горизонтальна мобілка — зменшення гри */
-@media screen and (orientation: landscape) and (max-width: 1024px) {
-  .container {
-    transform: scale(0.8);
-  }
-}
-
-/* Маленькі телефони — ще сильніше зменшення */
-@media screen and (orientation: landscape) and (max-width: 768px) {
-  .container {
-    transform: scale(0.65);
-  }
-}
 
 .gameStart {
   width: 100px;
@@ -34,7 +22,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  transform: translateY(40px);
+  transform: translateY(40px); /* зміщення вниз */
 }
 
 .card {
@@ -46,7 +34,7 @@
 }
 
 .card {
-  position: relative;
+  position: relative; /* дозволяє абсолютно позиціонувати сяйво всередині */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -63,12 +51,12 @@
   background: url("/src/assets/emages/MaskHomeCentre.png") center/contain
     no-repeat;
   pointer-events: none; /* гарантує, що сяйво не заважає клікам */
-  z-index: 0; /* позаду заголовка і кнопки */
+  z-index: 0;
 }
 
 .cartTitle {
   position: relative;
-  z-index: 1; /* текст над сяйвом */
+  z-index: 1;
 }
 
 .cartTitle {
