@@ -29,48 +29,11 @@
   align-items: center;
   justify-content: center;
   gap: 0;
-  position: relative; /* Щоб працювали зсуви/зайди */
+  position: relative;
   margin-top: 84px;
   margin-bottom: 25px;
   margin-left: -40px;
 }
-/* 
-@media (max-width: 768px) {
-  .wrapper {
-    margin-top: 20px; 
-    margin-bottom: 30px; 
-  }
-
-  .playerLeftBlokLeft,
-  .playerRight {
-    height: 200px; 
-  }
-
-  .gridWrapper {
-    margin-top: 10px;
-    width: 220px;
-    height: 220px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(3, 50px);
-    grid-template-rows: repeat(3, 50px);
-    column-gap: 15px;
-    row-gap: 15px;
-  }
-
-  .cell {
-    width: 60px;
-    height: 60px;
-  }
-
-  .icon,
-  .icon-img,
-  .cell svg {
-    width: 60px;
-    height: 60px;
-  }
-} */
 
 .playerLeftBlokLeft {
   position: relative;
@@ -125,7 +88,6 @@
     no-repeat;
 }
 
-/* Додаємо яскраво-синю лінію через ::after */
 .playerLeftBlokLeft::after {
   content: "";
   position: absolute;
@@ -188,15 +150,9 @@
   background-size: contain !important;
   z-index: 5;
 }
-/* .cell.winner {
-  background: url("/src/assets/emages/StarksHeroYour.png") center/cover
-    no-repeat;
-  transition: opacity 0.3s ease; 
-} */
 
 .cell.hidden {
   opacity: 0; /* прозорий */
-  /* pointer-events: none;  */
 }
 
 .cell.visible {
@@ -211,15 +167,11 @@
   box-shadow: none;
 }
 
-/* Іконки всередині клітинок  збільшити */
 .cell svg {
   width: 60px;
   height: 60px;
 }
 
-/* замінюю на нові стилі клітин та зображень з фонами  */
-
-/* ---- основа для клітинки (треба щоб псевдо працював) ---- */
 .cell {
   position: relative; /* необхідно для ::before */
   overflow: visible;
@@ -259,7 +211,7 @@
   background-image: url("/src/assets/emages/StarksHeroYour.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: contain; /* або 'cover' залежно від бажаного масштабу */
+  background-size: contain;
   opacity: 0; /* спочатку схований */
   transform: scale(0.98);
   transition: opacity 280ms ease, transform 280ms ease;
@@ -268,20 +220,6 @@
 }
 
 /* inset: 0; = top:0; right:0; bottom:0; left:0; */
-/* коли потрібно показати підсвітку — керуємо псевдо-елементом */
-/* 
-.cell.winner.visible::before {
-  opacity: 1;
-  transform: scale(1);
-} */
-
-/* якщо потрібно явно сховати — переконайся, що ховаємо тільки ::before */
-/* (не ставити opacity:0 на сам .cell) */
-
-/* .cell.winner.hidden::before {
-  opacity: 0;
-  transform: scale(0.98);
-} */
 
 /* Приховуємо тільки фон-підсвітку, але не саму іконку */
 .cell.winner.hidden::before {
@@ -413,7 +351,6 @@
   opacity: 1;
 }
 
-/* окремо для вертикальних ліній */
 .gridOverlay::before {
   content: "";
   position: absolute;

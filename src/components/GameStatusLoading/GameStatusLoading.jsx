@@ -30,5 +30,3 @@ const GameStatusLoading = () => {
 };
 
 export default GameStatusLoading;
-
-//  <NavLink to="/" className={css.iconLeft}></NavLink>;

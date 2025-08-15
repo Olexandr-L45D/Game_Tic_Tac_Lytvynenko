@@ -4,8 +4,8 @@
   height: 250px;
   position: relative;
   display: flex;
-  flex-direction: column; /* вертикальне розташування */
-  justify-content: flex-start; /* починаємо зверху */
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
   animation: heroIntroMove 1.8s ease-out forwards;
@@ -21,7 +21,7 @@
   line-height: 1.1;
   text-align: center;
   color: #fff;
-  z-index: 3; /* щоб текст був над усім */
+  z-index: 3;
 }
 .heroText {
   margin-top: 1px;
@@ -32,24 +32,8 @@
   line-height: 1.1;
   text-align: center;
   color: #fff;
-  z-index: 3; /* щоб текст був над усім */
+  z-index: 3;
 }
-/* .heroImageWrapper {
-  position: relative;
-  width: 70px;
-  height: 70px;
-  margin-top: 0;
-  background-image: url("/src/assets/emages/TitleBagrPhone.png"); 
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  background: transparent;
-  border: none;
-} */
 
 .heroImageWrapper {
   position: relative;
@@ -57,7 +41,7 @@
   height: 80px;
   display: flex;
   align-items: center;
-  justify-content: center; /* центруємо вміст */
+  justify-content: center;
 }
 
 .heroImageWrapper::before {
@@ -65,38 +49,28 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 120px; /* розмір світіння */
+  width: 120px;
   height: 120px;
   transform: translate(-50%, -50%);
   background: url("/src/assets/emages/TitleBagrPhone.png") center/cover
     no-repeat;
   border-radius: 50%;
-  z-index: 1; /* під картинкою */
+  z-index: 1;
 }
 
 .heroImage {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  z-index: 2; /* поверх світіння */
+  z-index: 2;
   animation: heroPulse 1.5s infinite ease-in-out;
 }
 
-/* .heroImage {
-  width: 60px;
-  height: 60px;
-  opacity: 1;
-  margin-top: 0px;
-  border-radius: 50%;
-  z-index: 2;
-  animation: heroPulse 1.5s infinite ease-in-out;
-} */
 .heroIcon {
-  font-size: 60px; /* для React-іконок */
+  font-size: 60px;
   line-height: 1;
 }
 
-/* Зірки Голубі = ✨ навколо */
 .star {
   position: absolute;
   width: 5px;
@@ -206,13 +180,10 @@
   animation-delay: 2s;
 }
 
-/* Анімація з появи з 40px нижче */
 @keyframes heroIntroMove {
   from {
     opacity: 0;
     transform: translateY(30px) scale(0.9);
-    /* ↑ ЦЕ місце регулює відстань старту героя.
-       Збільшуєш значення px → він починає нижче і піднімається далі. */
   }
   to {
     opacity: 1;
@@ -220,7 +191,6 @@
   }
 }
 
-/* Пульсація героя */
 @keyframes heroPulse {
   0%,
   100% {
@@ -231,7 +201,6 @@
   }
 }
 
-/* Мерехтіння зірок */
 @keyframes starBlink {
   0%,
   100% {

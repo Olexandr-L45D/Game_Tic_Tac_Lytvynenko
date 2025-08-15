@@ -12,25 +12,19 @@ const GameSettingPage = () => {
   const [showLoading, setShowLoading] = useState(false);
   const [showStatusLoading, setShowStatusLoading] = useState(false);
   const [startGame, setStartGame] = useState(false);
-  const [showGlobalLoader, setShowGlobalLoader] = useState(false); // глобальний Loader
+  const [showGlobalLoader, setShowGlobalLoader] = useState(false);
 
-  // Bace function
   const handleStart = data => {
     setShowModal(false);
-    setShowGlobalLoader(true); // глобальний Loader
-    setShowLoading(true); // Показати перший лоадер
+    setShowGlobalLoader(true);
+    setShowLoading(true);
 
     setTimeout(() => {
       setShowGlobalLoader(false);
-      setShowLoading(false); // Сховати перший лоадер
-
-      // Показати GameStatusLoading після короткої паузи (щоб не мерехтіло)
+      setShowLoading(false);
       setTimeout(() => {
         setShowStatusLoading(true);
-
-        // Дати гравцеві побачити статус і потім старт гри
         setTimeout(() => {
-         
           setShowStatusLoading(true);
           setSettings(data);
           setStartGame(true);
@@ -41,7 +35,6 @@ const GameSettingPage = () => {
 
   return (
     <section className={css.container}>
-      
       {showLoading && <LoadingScreen />}
       {showStatusLoading && <GameStatusLoading />}
 
@@ -67,32 +60,3 @@ const GameSettingPage = () => {
 };
 
 export default GameSettingPage;
-
-//  const [isGameOver, setIsGameOver] = useState(false);
-//  const [isAnimationFinished, setIsAnimationFinished] = useState(false);
-
-// const handleGameEnd = () => {
-//   setIsGameOver(true);
-//   setTimeout(() => {
-//     setIsAnimationFinished(true);
-//   }, 2000); // має співпадати з CSS transition
-// };
-
-// {
-//   startGame && settings && !isAnimationFinished && (
-//     <div
-//       className={`${css.gameWrapper} ${isGameOver ? css.slideDown : ""}`}
-//     >
-//       <TicTacToeGame
-//         name="Olexandr"
-//         age={settings.age}
-//         language={settings.language}
-//         settings={settings}
-//         onGameEnd={handleGameEnd} // викликається при завершенні гри
-//       />
-//     </div>
-//   );
-// }
-//
-
-/* {isAnimationFinished && <WinModalFirst />} */

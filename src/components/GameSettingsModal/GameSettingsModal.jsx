@@ -13,8 +13,6 @@ const GameSettingsModal = ({ onClose, onStart }) => {
   const handleStart = () => {
     const audio = new Audio(startSound);
     audio.play().catch(e => console.warn("Autoplay blocked:", e));
-
-    // toast.success("Have a nice game!");
   };
 
   const handleGameEnd = () => {
@@ -45,7 +43,6 @@ const GameSettingsModal = ({ onClose, onStart }) => {
           <h3 className={css.text}>to suit you. ✨</h3>
         </section>
         <div className={css.modalContent}>
-          {/* <h2 className={css.titleSet}>Settings</h2> */}
           <form onSubmit={handleSubmit}>
             <label>
               Hero:
@@ -74,8 +71,8 @@ const GameSettingsModal = ({ onClose, onStart }) => {
               >
                 <option value="uk">Українська</option>
                 <option value="en">English</option>
-                <option value="pl">Polski</option> {/* польська їх мовою */}
-                <option value="de">Deutsch</option> {/* німецька їх мовою */}
+                <option value="pl">Polski</option>
+                <option value="de">Deutsch</option>
               </select>
             </label>
 

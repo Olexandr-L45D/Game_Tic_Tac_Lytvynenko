@@ -1,4 +1,3 @@
-// src/pages/GameResultPage.tsx
 import css from "./GameResultPage.module.css";
 import { useLocation, useNavigate } from "react-router-dom";
 import startSound from "/src/assets/audio/startGame.mp3.wav";
@@ -35,7 +34,7 @@ const GameResultPage = () => {
     <section className={css.modalOverlay}>
       <ToastContainer
         position="top-right"
-        autoClose={5000} // 3 seconds
+        autoClose={5000}
         hideProgressBar={false}
         newestOnTop={true}
         closeOnClick

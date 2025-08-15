@@ -5,7 +5,6 @@ export const WinModalMidle = () => {
   const audio = new Audio(finSound);
   audio.play().catch(e => console.warn("Autoplay blocked:", e));
 
-  // Генеруємо масив з рандомними стилями для кожного конфеті
   const confettiCount = 70;
   const confettis = Array.from({ length: confettiCount }, () => {
     const left = Math.floor(Math.random() * 100);
@@ -27,8 +26,6 @@ export const WinModalMidle = () => {
       "#800080", // фіолетовий
     ];
     const color = colors[Math.floor(Math.random() * colors.length)];
-
-    // Тип фігури: circle, square, rectangle
     const shapes = ["circle", "square", "rectangle", "triangle", "star"];
     const shape = shapes[Math.floor(Math.random() * shapes.length)];
 
